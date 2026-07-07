@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bakht Ali — Portfolio</title>
+    <meta name="description" content="Bakht Ali — Computer Science student building full-stack systems across Java, C++, React, SQL, and Assembly.">
+    <meta name="theme-color" content="#0a0d13">
+
+    <!-- Open Graph / social preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Bakht Ali — Full-Stack Developer Portfolio">
+    <meta property="og:description" content="Computer Science student building full-stack systems across Java, C++, React, SQL, and 8086 Assembly.">
+    <meta property="og:image" content="DSC_4724.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bakht Ali — Full-Stack Developer Portfolio">
+    <meta name="twitter:description" content="Computer Science student building full-stack systems across Java, C++, React, SQL, and 8086 Assembly.">
+    <meta name="twitter:image" content="DSC_4724.jpg">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230a0d13'/%3E%3Ctext x='50' y='68' font-size='55' font-family='monospace' font-weight='700' fill='%23ef4444' text-anchor='middle'%3EBA%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="Portfolio.css">
+    <link rel="stylesheet" href="intro.css">
+</head>
+<body>
+
+    <!-- ===== Welcome intro screen — poster-style cover before the site reveals itself ===== -->
+    <div class="intro-screen" id="intro-screen" role="dialog" aria-modal="true" aria-label="Welcome">
+
+        <svg class="intro-corner intro-corner--tl" viewBox="0 0 120 120" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <line x1="0" y1="60" x2="120" y2="60" stroke="#f3e9e9" stroke-width="1"/>
+            <line x1="60" y1="0" x2="60" y2="120" stroke="#f3e9e9" stroke-width="1"/>
+            <line x1="15" y1="15" x2="45" y2="45" stroke="#f3e9e9" stroke-width="1"/>
+            <path d="M60 30 L64 56 L90 60 L64 64 L60 90 L56 64 L30 60 L56 56 Z" fill="#f3e9e9"/>
+        </svg>
+
+        <div class="intro-glass intro-glass--a" aria-hidden="true"></div>
+        <div class="intro-glass intro-glass--b" aria-hidden="true"></div>
+
+        <div class="intro-tech-motif" aria-hidden="true">
+            <div class="intro-dots">
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="intro-code">const dev = 'Bakht';<br>build(portfolio);<br>return &lt;Welcome /&gt;;</div>
+        </div>
+
+        <svg class="intro-sparkle" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" fill="#f3e9e9"/>
+        </svg>
+
+        <div class="intro-stage">
+            <span class="intro-script"></span>
+            <h1 class="intro-big intro-big--back" aria-hidden="true"></h1>
+
+            <div class="intro-photo-wrap">
+                <img src="intro-image.jpg" alt="Bakht Ali" class="intro-photo" id="intro-photo"
+                     onerror="this.onerror=function(){this.style.display='none'; document.getElementById('intro-screen').classList.add('no-photo');}; this.src='DSC_4724.jpg';">
+                <div class="intro-photo-fallback" id="intro-photo-fallback">
+                    <i class="fas fa-terminal"></i><span>BA</span>
+                </div>
+            </div>
+
+            <h1 class="intro-big intro-big--front" aria-hidden="true"></h1>
+        </div>
+
+        <div class="intro-footer">
+            <div class="intro-id">
+                <span class="intro-name">Bakht Ali</span>
+                <span class="intro-role">Full-Stack Developer</span>
+            </div>
+
+            <button class="intro-enter" id="intro-enter" type="button">
+                <span>Press Enter</span> <i class="fas fa-arrow-right"></i>
+            </button>
+
+            <div class="intro-contact">
+                <span>bakhtali1101@gmail.com</span>
+                <span>github.com/BakhtAli2004</span>
+            </div>
+        </div>
+
+        <div class="intro-scroll-hint" aria-hidden="true">
+            <span>Scroll</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </div>
+
+    <!-- ===== Ambient star field (very faint depth layer) ===== -->
+    <canvas id="galaxy-canvas" aria-hidden="true"></canvas>
+
+    <!-- ===== Code-rain background canvas (C++ / SQL / web snippets drifting up) ===== -->
+    <canvas id="code-canvas" aria-hidden="true"></canvas>
+
+    <!-- ===== Cursor glow — soft light that follows the pointer ===== -->
+    <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+    <!-- ===== Skip link for accessibility ===== -->
+    <a href="#main" class="skip-link">Skip to content</a>
+
+
+    <!-- ===== Progress bar (scroll indicator) ===== -->
+    <div class="scroll-progress" id="scroll-progress"></div>
+
+    <header>
+        <nav class="nav-container">
+            <a href="#home" class="logo">Bakht<span>Ali</span><span class="cursor-dot">_</span></a>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home" class="nav-item active" data-num="" aria-current="page">Home</a></li>
+                <li><a href="#about" class="nav-item" data-num="">About</a></li>
+                <li><a href="#stack" class="nav-item" data-num="">Stack</a></li>
+                <li><a href="#certificates" class="nav-item" data-num="">Certificates</a></li>
+                <li><a href="#projects" class="nav-item" data-num="">Projects</a></li>
+                <li><a href="#contact" class="nav-item" data-num="">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="Bakht_Ali_Resume.pdf" download class="resume-btn-nav" title="Download Resume">
+                    <i class="fas fa-file-arrow-down"></i> <span>Resume</span>
+                </a>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark and light mode" title="Toggle theme">
+                    <i class="fas fa-moon" id="theme-icon"></i>
+                </button>
+                <div class="menu-toggle" id="mobile-menu-btn" aria-label="Open menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="badge"><span class="badge-dot"></span> Open to Internship Opportunities</div>
+                <h1>Bakht Ali<span class="accent-period">.</span></h1>
+                <h2 id="typing-text"></h2>
+                <p>
+                    I build software the way an engineer builds a bridge: from the load-bearing logic up.
+                    Comfortable from <strong>8086 Assembly registers</strong> to <strong>React state hooks</strong> —
+                    with relational databases and clean OOP holding the middle together.
+                </p>
+                <div class="hero-cta">
+                    <a href="#contact" class="btn btn-primary">Let's Connect <i class="fas fa-arrow-right"></i></a>
+                    <a href="#projects" class="btn btn-secondary">View Projects</a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <span class="hero-stat-num" data-count="6">0</span>
+                        <span class="hero-stat-label">Projects Shipped</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-num" data-count="5">0</span>
+                        <span class="hero-stat-label">Languages Used</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-num" data-count="1">0</span>
+                        <span class="hero-stat-label">Assembly Game Built</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-image-box">
+                <div class="image-wrapper" id="profile-tilt">
+                    <div class="profile-skeleton" id="profile-skeleton"></div>
+                    <img src="DSC_4724.jpg" alt="Bakht Ali" class="profile-img" id="profile-img"
+                         onload="document.getElementById('profile-skeleton').classList.add('done');"
+                         onerror="this.style.display='none'; document.getElementById('profile-fallback').style.display='flex'; document.getElementById('profile-skeleton').classList.add('done');">
+                    <div class="profile-fallback" id="profile-fallback">
+                        <i class="fas fa-terminal"></i>
+                        <span>BA</span>
+                    </div>
+                    <div class="profile-status" aria-hidden="true">
+                        <span class="status-dot"></span> ONLINE
+                    </div>
+                    <div class="mini-robot" id="mini-robot" aria-hidden="true" title="System assistant">
+                        <div class="mini-robot-antenna"></div>
+                        <div class="mini-robot-head">
+                            <span class="mini-robot-eye"></span>
+                            <span class="mini-robot-eye"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="floating-tag tag-1"><i class="fab fa-java"></i> Java</div>
+                <div class="floating-tag tag-2"><i class="fab fa-react"></i> React</div>
+                <div class="floating-tag tag-3"><i class="fas fa-database"></i> SQL</div>
+            </div>
+        </div>
+
+        <a href="#about" class="scroll-cue" aria-label="Scroll down">
+            <span>Scroll</span>
+            <i class="fas fa-chevron-down"></i>
+        </a>
+    </section>
+
+    <section id="about" class="scroll-section">
+        <canvas class="flow-grid flow-grid--right" aria-hidden="true"></canvas>
+
+        <!-- ===== Hanging ID ribbon — drops in once About scrolls into view ===== -->
+        <div class="id-ribbon" id="id-ribbon">
+            <span class="id-ribbon-strap"></span>
+            <div class="id-badge">
+                <span class="id-badge-clip"></span>
+                <div class="id-badge-top">
+                    <span class="id-badge-avatar">BA</span>
+                    <span class="id-badge-status"><span class="status-dot"></span> ONLINE</span>
+                </div>
+                <h4 class="id-badge-name">Bakht Ali</h4>
+                <p class="id-badge-role">BSCS Student · Full-Stack Developer</p>
+                <div class="id-badge-meta">
+                    <span><i class="fas fa-graduation-cap"></i> CGPA 3.56</span>
+                    <span><i class="fas fa-code-branch"></i> 6 Projects Shipped</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-head">
+            <span class="section-eyebrow">01 / About</span>
+            <h2 class="section-title">Who I Am</h2>
+        </div>
+
+        <div class="about-card">
+            <div class="about-grid">
+                <div class="about-bio">
+                    <p>
+                        I'm a Computer Science student who likes understanding software at every layer —
+                        not just calling a function, but knowing roughly what happens underneath it.
+                        That curiosity took me from a banking system in Java and SQL, down to a dungeon
+                        game written in raw 8086 Assembly, and back up to a React dashboard with modern hooks.
+                    </p>
+                    <p>
+                        I focus on writing code that's easy for the next person — often future me — to read,
+                        debug, and extend. Clean structure, normalized data, and predictable state are not
+                        optional extras to me; they're the actual job.
+                    </p>
+
+                    <div class="about-tabs">
+                        <div class="tab-buttons" role="tablist">
+                            <button class="tab-btn active" data-tab="education" role="tab" aria-selected="true">Education</button>
+                            <button class="tab-btn" data-tab="focus" role="tab" aria-selected="false">Focus Areas</button>
+                            <button class="tab-btn" data-tab="approach" role="tab" aria-selected="false">How I Work</button>
+                        </div>
+
+                        <div class="tab-panel active" data-panel="education">
+                            <div class="tab-row">
+                                <span class="tab-row-title">BSCS — Computer Science</span>
+                                <span class="tab-row-sub">Core coursework: OOP, Data Structures, DBMS, Computer Architecture</span>
+                            </div>
+                        </div>
+                        <div class="tab-panel" data-panel="focus">
+                            <div class="tab-row">
+                                <span class="tab-row-title">Full-stack application development</span>
+                                <span class="tab-row-sub">Desktop GUIs (Java Swing) and web UIs (React)</span>
+                            </div>
+                            <div class="tab-row">
+                                <span class="tab-row-title">Relational database design</span>
+                                <span class="tab-row-sub">Schema normalization, JDBC connectivity, query optimization</span>
+                            </div>
+                        </div>
+                        <div class="tab-panel" data-panel="approach">
+                            <div class="tab-row">
+                                <span class="tab-row-title">Start from the data model</span>
+                                <span class="tab-row-sub">Get the schema and state shape right before writing UI</span>
+                            </div>
+                            <div class="tab-row">
+                                <span class="tab-row-title">Build in working increments</span>
+                                <span class="tab-row-sub">Small, testable pieces over one giant unverified push</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-metrics">
+                    <div class="metric-box">
+                        <h3>BSCS</h3>
+                        <p>Academic Program</p>
+                    </div>
+                    <div class="metric-box">
+                        <h3>6</h3>
+                        <p>Independent Projects Built</p>
+                    </div>
+                    <div class="metric-box">
+                        <h3>3.56</h3>
+                        <p>Current CGPA</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="stack" class="scroll-section">
+        <canvas class="flow-grid flow-grid--left" aria-hidden="true"></canvas>
+        <div class="section-head">
+            <span class="section-eyebrow">02 / Stack</span>
+            <h2 class="section-title">Technical Stack</h2>
+        </div>
+
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div class="skill-header">
+                    <i class="fab fa-java skill-icon" style="color: #ef4444;"></i>
+                    <h3>Java</h3>
+                </div>
+                <p>Swing GUI development, JDBC database connectivity, and multi-class transactional application design.</p>
+                <div class="skill-bar"><div class="skill-bar-fill" data-level="85"></div></div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-header">
+                    <i class="fas fa-code skill-icon" style="color: #fca5a5;"></i>
+                    <h3>C++</h3>
+                </div>
+                <p>OOP fundamentals, file handling, and console-driven management systems with clean class structure.</p>
+                <div class="skill-bar"><div class="skill-bar-fill" data-level="80"></div></div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-header">
+                    <i class="fab fa-react skill-icon" style="color: #ef4444;"></i>
+                    <h3>React</h3>
+                </div>
+                <p>Component architecture, useState/useEffect/useMemo/useCallback, and performant state management.</p>
+                <div class="skill-bar"><div class="skill-bar-fill" data-level="75"></div></div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-header">
+                    <i class="fas fa-database skill-icon" style="color: #dc2626;"></i>
+                    <h3>SQL / MySQL</h3>
+                </div>
+                <p>Schema normalization, ER design, JDBC integration, and query writing for transactional systems.</p>
+                <div class="skill-bar"><div class="skill-bar-fill" data-level="78"></div></div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-header">
+                    <i class="fas fa-microchip skill-icon" style="color: #f59e0b;"></i>
+                    <h3>8086 Assembly</h3>
+                </div>
+                <p>Register-level programming, keyboard interrupt handling, and low-level memory operations.</p>
+                <div class="skill-bar"><div class="skill-bar-fill" data-level="65"></div></div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-header">
+                    <i class="fas fa-code-branch skill-icon" style="color: #4ade80;"></i>
+                    <h3>HTML / CSS / JS</h3>
+                </div>
+                <p>Responsive layouts, DOM manipulation, animation, and accessible, semantic markup.</p>
+                <div class="skill-bar"><div class="skill-bar-fill" data-level="82"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="certificates" class="scroll-section">
+        <canvas class="flow-grid flow-grid--right" aria-hidden="true"></canvas>
+        <div class="section-head">
+            <span class="section-eyebrow">03 / Certificates</span>
+            <h2 class="section-title">Certifications &amp; Courses</h2>
+            <p class="section-sub">Placeholder entries below — swap in your real certificates, issuers, dates, and credential links.</p>
+        </div>
+
+        <div class="cert-grid" id="cert-grid">
+            <article class="cert-card">
+                <div class="cert-icon"><i class="fas fa-certificate"></i></div>
+                <h3>INCCST'25 — Conference Participation</h3>
+                <p class="cert-issuer">International Conference on Computational Science &amp; Technology · MUET</p>
+                <a href="certificate1.jpg" class="cert-link" data-cert-view target="_blank" rel="noopener noreferrer">
+                    View Credential <i class="fas fa-arrow-up-right-from-square"></i>
+                </a>
+            </article>
+
+            <article class="cert-card">
+                <div class="cert-icon"><i class="fas fa-award"></i></div>
+                <h3>Flutter 101 Workshop</h3>
+                <p class="cert-issuer">CS Tech Club &amp; IEEE Computer Society, MUET · April 2025</p>
+                <a href="certificate2.jpg" class="cert-link" data-cert-view target="_blank" rel="noopener noreferrer">
+                    View Credential <i class="fas fa-arrow-up-right-from-square"></i>
+                </a>
+            </article>
+
+            <article class="cert-card">
+                <div class="cert-icon"><i class="fas fa-medal"></i></div>
+                <h3>DNS Spoofing: The Invisible Hijack</h3>
+                <p class="cert-issuer">Cypher Core Community Webinar · Cybersecurity</p>
+                <a href="certificate3.jpg" class="cert-link" data-cert-view target="_blank" rel="noopener noreferrer">
+                    View Credential <i class="fas fa-arrow-up-right-from-square"></i>
+                </a>
+            </article>
+        </div>
+    </section>
+
+    <section id="projects" class="scroll-section">
+        <canvas class="flow-grid flow-grid--right" aria-hidden="true"></canvas>
+        <div class="section-head">
+            <span class="section-eyebrow">04 / Projects</span>
+            <h2 class="section-title">Featured Work</h2>
+            <p class="section-sub">Ranked by complexity — from a full banking system down to a console CRUD tool.</p>
+        </div>
+
+        <div class="filter-wrapper" role="tablist" aria-label="Filter projects">
+            <button class="filter-chip active" data-filter="all" aria-pressed="true">All Work</button>
+            <button class="filter-chip" data-filter="java" aria-pressed="false">Java &amp; SQL</button>
+            <button class="filter-chip" data-filter="frontend" aria-pressed="false">Frontend / React</button>
+            <button class="filter-chip" data-filter="cpp" aria-pressed="false">C++</button>
+            <button class="filter-chip" data-filter="asm" aria-pressed="false">Assembly</button>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+
+            <article class="project-card featured filter-target java has-video" data-complexity="100"
+                      data-video="assets/demo.mp4" tabindex="0" role="button"
+                      aria-label="Play demo video for Bank Management System">
+                <span class="video-badge"><span class="pulse-ring"></span> <i class="fas fa-play"></i> Watch Demo</span>
+                <div class="card-meta">
+                    <span class="project-rank">#1 Most Complex</span>
+                    <span class="project-tag">Java · Swing · MySQL</span>
+                </div>
+                <h3>Bank Management System</h3>
+                <p>A full-scale transactional desktop application built with Java Swing and JDBC, handling login, multi-step signup, deposits, withdrawals, fast cash, PIN changes, balance enquiry, and mini statements against a live MySQL backend.</p>
+                <div class="complexity-row">
+                    <span class="complexity-label">Complexity</span>
+                    <div class="complexity-bar"><div class="complexity-fill" style="--level: 100%;"></div></div>
+                </div>
+                <div class="tech-tags">
+                    <span>Java</span><span>Swing</span><span>MySQL</span><span>JDBC</span>
+                </div>
+                <div class="project-footer">
+                    <span class="learned"><i class="fas fa-check"></i> OOP · GUI · DB Design · Auth Systems</span>
+                </div>
+            </article>
+
+            <article class="project-card filter-target frontend" data-complexity="85">
+                <div class="card-meta">
+                    <span class="project-rank">#2</span>
+                    <span class="project-tag">React · Vite</span>
+                </div>
+                <h3>Expense Tracker Dashboard</h3>
+                <p>A responsive personal finance dashboard with add/delete expense flows, category filtering, live analytics, and total calculations — built on modern React hooks for performant state updates.</p>
+                <div class="complexity-row">
+                    <span class="complexity-label">Complexity</span>
+                    <div class="complexity-bar"><div class="complexity-fill" style="--level: 85%;"></div></div>
+                </div>
+                <div class="tech-tags">
+                    <span>React</span><span>Vite</span><span>useMemo</span><span>useCallback</span>
+                </div>
+                <div class="project-footer">
+                    <span class="learned"><i class="fas fa-check"></i> Component Architecture · State Mgmt</span>
+                </div>
+            </article>
+
+            <article class="project-card filter-target asm" data-complexity="80">
+                <div class="card-meta">
+                    <span class="project-rank">#3</span>
+                    <span class="project-tag">8086 Assembly</span>
+                </div>
+                <h3>Dungeon Explorer Game</h3>
+                <p>An interactive terminal-rendered adventure engine written in raw 8086 Assembly for emu8086 — handling character movement, keyboard interrupts, map navigation, and direct memory operations.</p>
+                <div class="complexity-row">
+                    <span class="complexity-label">Complexity</span>
+                    <div class="complexity-bar"><div class="complexity-fill" style="--level: 80%;"></div></div>
+                </div>
+                <div class="tech-tags">
+                    <span>Assembly</span><span>emu8086</span><span>Registers</span>
+                </div>
+                <div class="project-footer">
+                    <span class="learned"><i class="fas fa-check"></i> Memory Mgmt · CPU Architecture</span>
+                </div>
+            </article>
+
+            <article class="project-card filter-target cpp" data-complexity="78">
+                <div class="card-meta">
+                    <span class="project-rank">#4</span>
+                    <span class="project-tag">C++ · OOP</span>
+                </div>
+                <h3>Vehicle Rental System</h3>
+                <p>A console-based management system handling vehicle records, customer records, bookings, and rental tracking through a clean menu-driven interface with persistent file-based storage.</p>
+                <div class="complexity-row">
+                    <span class="complexity-label">Complexity</span>
+                    <div class="complexity-bar"><div class="complexity-fill" style="--level: 78%;"></div></div>
+                </div>
+                <div class="tech-tags">
+                    <span>C++</span><span>Classes</span><span>File I/O</span>
+                </div>
+                <div class="project-footer">
+                    <span class="learned"><i class="fas fa-check"></i> Data Management · Program Structure</span>
+                </div>
+            </article>
+
+            <article class="project-card filter-target cpp" data-complexity="60">
+                <div class="card-meta">
+                    <span class="project-rank">#5</span>
+                    <span class="project-tag">C++ · File Handling</span>
+                </div>
+                <h3>Student Management System</h3>
+                <p>A CRUD-driven console application for managing student records — add, search, update, delete, and display — backed by structured file storage.</p>
+                <div class="complexity-row">
+                    <span class="complexity-label">Complexity</span>
+                    <div class="complexity-bar"><div class="complexity-fill" style="--level: 60%;"></div></div>
+                </div>
+                <div class="tech-tags">
+                    <span>C++</span><span>CRUD</span><span>Data Structures</span>
+                </div>
+                <div class="project-footer">
+                    <span class="learned"><i class="fas fa-check"></i> CRUD Operations · OOP</span>
+                </div>
+            </article>
+
+            <article class="project-card filter-target frontend" data-complexity="70">
+                <div class="card-meta">
+                    <span class="project-rank">#6</span>
+                    <span class="project-tag">HTML · CSS · JS</span>
+                </div>
+                <h3>Portfolio Website (v1)</h3>
+                <p>The first version of this very site — animated typing effect, scroll-spy navigation, smooth scrolling, and a validated contact form, all hand-built without frameworks.</p>
+                <div class="complexity-row">
+                    <span class="complexity-label">Complexity</span>
+                    <div class="complexity-bar"><div class="complexity-fill" style="--level: 70%;"></div></div>
+                </div>
+                <div class="tech-tags">
+                    <span>HTML5</span><span>CSS3</span><span>JavaScript</span>
+                </div>
+                <div class="project-footer">
+                    <span class="learned"><i class="fas fa-check"></i> Responsive Design · DOM Manipulation</span>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <section id="contact" class="scroll-section">
+        <canvas class="flow-grid flow-grid--left" aria-hidden="true"></canvas>
+        <div class="section-head">
+            <span class="section-eyebrow">05 / Contact</span>
+            <h2 class="section-title">Let's Build Something</h2>
+            <p class="section-sub">Have an internship, project, or just want to talk shop? Send a message.</p>
+        </div>
+
+        <div class="contact-layout">
+            <div class="contact-info">
+                <a href="mailto:bakhtali1101@gmail.com" class="contact-info-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <span class="ci-label">Email</span>
+                        <span class="ci-value">bakhtali1101@gmail.com</span>
+                    </div>
+                </a>
+                <a href="https://github.com/BakhtAli2004" class="contact-info-item" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-github"></i>
+                    <div>
+                        <span class="ci-label">GitHub</span>
+                        <span class="ci-value">github.com/BakhtAli2004</span>
+                    </div>
+                </a>
+                <a href="https://www.linkedin.com/in/bakht-ali-45b68333b/" class="contact-info-item" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-linkedin"></i>
+                    <div>
+                        <span class="ci-label">LinkedIn</span>
+                        <span class="ci-value">linkedin.com/in/bakht-ali</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="contact-card">
+                <form id="contact-form" novalidate action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" required minlength="2">
+                        <span class="field-error" id="error-name"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="name@example.com" autocomplete="email" required>
+                        <span class="field-error" id="error-email"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Let's build a software system..." required minlength="10"></textarea>
+                        <span class="field-error" id="error-message"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <span>Send Message</span> <i class="fas fa-paper-plane"></i>
+                    </button>
+                    <div class="success-msg" id="form-success" role="status">
+                        <i class="fas fa-check-circle"></i> Message sent successfully — I'll get back to you soon.
+                    </div>
+                    <div class="success-msg error-msg" id="form-error" role="alert">
+                        <i class="fas fa-triangle-exclamation"></i> Something went wrong — please email me directly at bakhtali1101@gmail.com.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Bakht Ali. Built with HTML, CSS &amp; JavaScript.</p>
+        <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+    </footer>
+
+    <!-- ===== Command palette — press "/" or click the hint to open ===== -->
+    <button class="cmdk-hint" id="cmdk-hint" type="button" aria-haspopup="dialog">
+        <kbd>/</kbd> <span>Quick jump</span>
+    </button>
+
+    <div class="cmdk-overlay" id="cmdk-overlay" role="dialog" aria-modal="true" aria-label="Quick navigation">
+        <div class="cmdk-box">
+            <div class="cmdk-input-row">
+                <i class="fas fa-terminal"></i>
+                <input type="text" id="cmdk-input" placeholder="Jump to a section, toggle theme, or grab the resume…" autocomplete="off">
+                <kbd>esc</kbd>
+            </div>
+            <ul class="cmdk-list" id="cmdk-list"></ul>
+        </div>
+    </div>
+
+    <!-- ===== Project demo video modal ===== -->
+    <div class="video-modal" id="video-modal" role="dialog" aria-modal="true" aria-label="Project demo video">
+        <div class="video-modal-inner">
+            <button class="video-modal-close" id="video-modal-close" type="button" aria-label="Close video">
+                <i class="fas fa-xmark"></i>
+            </button>
+            <video id="video-modal-player" controls playsinline preload="none"></video>
+        </div>
+    </div>
+
+    <!-- ===== Certificate image lightbox ===== -->
+    <div class="video-modal cert-modal" id="cert-modal" role="dialog" aria-modal="true" aria-label="Certificate preview">
+        <div class="video-modal-inner cert-modal-inner">
+            <button class="video-modal-close" id="cert-modal-close" type="button" aria-label="Close certificate preview">
+                <i class="fas fa-xmark"></i>
+            </button>
+            <img id="cert-modal-img" src="" alt="Certificate preview">
+        </div>
+    </div>
+
+    <script src="galaxy-bg.js"></script>
+    <script src="code-bg.js"></script>
+    <script src="Portfolio.js"></script>
+    <script src="upgrade.js"></script>
+</body>
+</html>
